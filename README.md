@@ -124,8 +124,8 @@ suitable definitions include:
 > If `energy:fuel_type` is defined as `hybrid`, the field `energy:hybrid_fuel_types` 
 > must be populated with a list of which exact `fuel_type` values make up said hybrid. If 
 > the fractions of each is known, this information can be provided via 
-> `energy:hybrid_fuel_fractions`. Both field lists must have the same length.
-> An example would be:
+> `energy:hybrid_fuel_fractions` (based on `energy:generation_capacity` values).
+> Both field lists must have the same length. An example would be:
 >
 > - `energy:hybrid_fuel_types`: `["gas", "geothermal"]`
 > - `energy:hybrid_fuel_fractions`: `[0.3, 0.7]`
