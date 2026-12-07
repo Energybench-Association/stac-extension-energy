@@ -34,7 +34,9 @@
       "example_wind_gmbh_id": "CUSTOM_TURBINE_001_ID"
     },
     "energy:fuel_type": "wind",
-    "energy:fuel_subtype": "offshore",
+    "energy:fuel_subtype": [
+      "offshore"
+    ],
     "energy:generation_capacity": 6,
     "energy:status": "active",
     "energy:measurement_type": "curtailed_output"

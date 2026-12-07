@@ -132,7 +132,12 @@
           "type": "string"
         },
         "energy:fuel_subtype": {
-          "type": "string"
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
         },
         "energy:status": {
           "type": "string"
@@ -306,8 +311,13 @@
         },
         "energy:fuel_subtype": {
           "title": "Fuel Subtype",
-          "description": "The subtype of fuel used (e.g. lng, offshore, pv).",
-          "type": "string"
+          "description": "The unordered set of fuel subtypes used (e.g. lng, offshore, pv). For hybrids, lists the subtypes of all components.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
         },
         "energy:hybrid_fuel_types": {
           "title": "Hybrid Fuel Types",

@@ -51,7 +51,7 @@ The fields in the table below can be used in these parts of STAC documents:
 | `energy:operator`              | string    | Name of the company that operates the entity.                                                                                      |
 | `energy:entity_ids`            | object    | Dictionary of IDs mapping ID types to values (s. [entity_ids](#energyentity_ids)).                                                 |
 | `energy:fuel_type`             | string    | **REQUIRED**. The primary fuel used to generate energy (s. [fuel_type](#energyfuel_type)).                                         |
-| `energy:fuel_subtype`          | string    | The subtype of fuel used (s. [fuel_subtype](#energyfuel_subtype)).                                                                 |
+| `energy:fuel_subtype`          | \[string] | The subtype(s) of fuel used (s. [fuel_subtype](#energyfuel_subtype)).                                                              |
 | `energy:hybrid_fuel_types`     | \[string] | **REQUIRED if `fuel_type` is `hybrid`**. The multiple types used to generate energy.                                               |
 | `energy:hybrid_fuel_fractions` | \[number] | Fraction of each fuel used in a hybrid system. *Only permitted if `fuel_type` is `hybrid`; length must match `hybrid_fuel_types`.* |
 | `energy:generation_capacity`   | number    | Installed capacity of the purely generating assets. Unit: MW.                                                                      |
@@ -134,12 +134,29 @@ suitable definitions include:
 
 The `energy:fuel_subtype` field provides additional specificity. Common pairings include:
 
-| If `fuel_type` is... | `fuel_subtype`                        |
-|----------------------|---------------------------------------|
-| `gas`                | `lng`, `cng`, `biogas`                |
-| `coal`               | `lignite`, `anthracite`, `bituminous` |
-| `wind`               | `offshore`, `onshore`                 |
-| `solar`              | `pv`, `csp`                           |
+| If `fuel_type` is... | `fuel_subtype`                                 |
+|----------------------|------------------------------------------------|
+| `gas`                | \[`lng`], \[`cng`], \[`biogas`]                |
+| `coal`               | \[`lignite`], \[`anthracite`], \[`bituminous`] |
+| `wind`               | \[`offshore`], \[`onshore`]                    |
+| `solar`              | \[`pv`], \[`csp`]                              |
+
+This field is defined as a list, in order to allow for the more seldom occurrence of multiple 
+subtypes with the same main `fuel_type`, e.g.:
+
+| If `fuel_type` is... | `fuel_subtype`             |
+|----------------------|----------------------------|
+| `oil`                | \[`diesel`, `fuel_oil`]    |
+| `wind`               | \[`onshore`, `near_shore`] |
+
+> **IMPORTANT**
+>
+> If `energy:fuel_type` is `hybrid`, this field can list the subtypes of all components 
+> (unordered). Ones without a known subtype are simply left out, e.g.:
+>
+> - `energy:fuel_type`: `hybrid`
+> - `energy:hybrid_fuel_types`: `["gas", "geothermal"]`
+> - `energy:fuel_subtype`: `["lng"]`
 
 #### energy:status
 

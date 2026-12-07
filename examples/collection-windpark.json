@@ -29,7 +29,9 @@
     }
   },
   "energy:fuel_type": "wind",
-  "energy:fuel_subtype": "offshore",
+  "energy:fuel_subtype": [
+    "offshore"
+  ],
   "energy:operator": "Example Wind GmbH",
   "energy:measurement_type": "curtailed_output",
   "summaries": {

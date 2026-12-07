@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Breaking:** `energy:fuel_subtype` is now an unordered list of strings instead of a single
+  string, to allow multiple subtypes per entity (e.g. `["diesel", "fuel_oil"]`). For hybrids,
+  it lists the subtypes of all components. Existing values must be wrapped in a list.
+
 ### Deprecated
 
 ### Removed
