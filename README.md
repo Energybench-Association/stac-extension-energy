@@ -67,14 +67,15 @@ The fields in the table below can be used in these parts of STAC documents:
 The `energy:entity_type` field defines the hierarchical level of the energy asset. 
 Examples for suitable definitions include: 
 
-| Value       | Description                                                             |
-|-------------|-------------------------------------------------------------------------|
-| `unit`      | An individual power-generating unit (e.g., a specific turbine).         |
-| `group`     | A sub-facility group (e.g., a block or phase).                          |
-| `facility`  | The overarching power plant / energy producing facility (e.g., a park). |
-| `portfolio` | A collection of assets owned by a single company.                       |
-| `region`    | A geographic aggregation of assets.                                     |
-| `unknown`   | The structural level is not specified.                                  |
+| Value       | Description                                                                                                                                                                |
+|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `unit`      | An individual energy-generating or storage unit (e.g., a specific turbine or battery).                                                                                     |
+| `group`     | A sub-facility group (e.g., a block or phase).                                                                                                                             |
+| `facility`  | The overarching power plant / energy-generating facility (e.g., a park).                                                                                                   |
+| `portfolio` | A collection of assets owned by a single company across multiple facilities (e.g., a utility's wind fleet).                                                                |
+| `aggregate` | A collection of assets reported together that is neither a single company's portfolio nor the complete total of a region (e.g., residential rooftop PV within a district). |
+| `region`    | The complete total of assets within a geographic area (e.g., a region's installed wind capacity).                                                                          |
+| `unknown`   | The structural level is not specified.                                                                                                                                     |
 
 > **IMPORTANT**
 >
