@@ -154,7 +154,6 @@ subtypes with the same main `fuel_type`, e.g.:
 > If `energy:fuel_type` is `hybrid`, this field can list the subtypes of all components 
 > (unordered). Ones without a known subtype are simply left out, e.g.:
 >
-> - `energy:fuel_type`: `hybrid`
 > - `energy:hybrid_fuel_types`: `["gas", "geothermal"]`
 > - `energy:fuel_subtype`: `["lng"]`
 
